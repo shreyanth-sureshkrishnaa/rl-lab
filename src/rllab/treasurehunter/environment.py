@@ -32,31 +32,37 @@ class TreasureEnvironment:
         new_position = (row + move[0], col + move[1])
 
         # 2. Check if the new position is valid.
-        
-        row, col = new_position
+
+        new_row, new_col = new_position
 
         valid = (
-            0 <= row < 4 and
-            0 <= col < 4 and
+            0 <= new_row < 4 and
+            0 <= new_col < 4 and
             new_position not in self.walls
         )
 
+        # 3. If invalid, keep the old position. 
 
-        # 3. Check if the new position is a wall. 
+        if not valid:
 
-        # 4. If invalid, keep the old position. 
+            reward = -2
 
-        # 5. Otherwise, update agent position. 
+            self.agent_position = (row, col)
 
-        # 6. Calculate the reward. 
+        # 4. Otherwise, update agent position. 
+
+        elif new_position == self.goal:
+            reward = 10
+            self.agent_position = new_position
+
+        else:
+            reward = -1
+            self.agent_position = new_position
 
         # 7. Check whether the episode is finished. 
 
+        done = self.agent_position == self.goal
+
         # 8. Return state, reward, done. 
 
-        pass
-
-
-env = TreasureEnvironment()
-
-print(env.reset())
+        return self.agent_position, reward, done
