@@ -7,7 +7,10 @@ authors = [
     { name = "shreyanth-sureshkrishnaa", email = "shreyanthsureshkrishnaa.work@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 rllab = "rllab:main"
